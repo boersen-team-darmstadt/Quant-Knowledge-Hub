@@ -231,7 +231,7 @@ lessons: {
     ] },
     { t: "Settlement and the roll", b: [
       { p: R`At expiry a future is settled either <strong>physically</strong> (the asset is delivered, as with Bund futures) or in <strong>cash</strong> (the difference is paid, as with index futures). Most traders never reach expiry: they close or <strong>roll</strong> into the next contract month a few days before.` },
-      { p: R`The gap between the futures price and the spot price is the <strong>basis</strong>. It shrinks to zero at expiry, because on the last day a future to buy now is the same as buying now. What determines the basis before that, and why it is not a forecast, is the topic of the Pricing by No-Arbitrage module.` }
+      { p: R`The gap between the futures price and the spot price is the <strong>basis</strong>. It shrinks to zero at expiry, because on the last day a future to buy now is the same as buying now. What determines the basis before that, and why it is not a forecast, is the topic of the Arbitrage and Fair Value module.` }
     ] }
   ],
   take: ["Write and draw the payoff of a long and short forward", "Explain how a forward hedges price risk for both sides", "Compare forwards and futures: venue, counterparty, cash flows", "Compute daily variation margin and explain margin calls and leverage", "Describe physical versus cash settlement, rolling and the basis"],
@@ -271,7 +271,7 @@ lessons: {
     { t: "Intrinsic value and time value", b: [
       { p: R`Before expiry, an option's price splits into two parts. <strong>Intrinsic value</strong> is what it would pay if exercised now: $\max(S-K,0)$ for a call. <strong>Time value</strong> is everything above that, the value of the chance that things get better before expiry.` },
       { p: R`Options are described by <strong>moneyness</strong>: a call with $S > K$ is in the money, $S \approx K$ at the money, $S < K$ out of the money. At-the-money options have the most time value. Time value shrinks as expiry approaches and is zero on the last day. This decay is called <strong>theta</strong>.` },
-      { p: R`Time value is larger when the underlying is more volatile, because a bigger spread of outcomes raises the chance of a large payoff while the loss is capped. That link between option prices and volatility is the core of options trading and the subject of the Pricing by No-Arbitrage module.` },
+      { p: R`Time value is larger when the underlying is more volatile, because a bigger spread of outcomes raises the chance of a large payoff while the loss is capped. That link between option prices and volatility is the core of options trading and the subject of the Arbitrage and Fair Value module.` },
       { check: { q: "A call with strike 100 trades at 7 while the stock is at 104. Its time value is", o: ["3", "4", "7", "11"], a: 0, why: "Intrinsic value is 4, so time value is 7 − 4 = 3." } }
     ] },
     { t: "Why people use options", b: [
@@ -306,7 +306,7 @@ lessons: {
       { list: [R`<strong>Spot</strong> trades settle two business days later.`, R`<strong>Forwards</strong> fix an exchange rate for a later date. They are used by exporters to lock in the value of foreign revenue.`, R`<strong>FX swaps</strong> combine a spot and an opposite forward trade and are the main way banks fund themselves in other currencies.`] },
       { p: R`The forward rate is not a forecast. It is set by the interest rates of the two currencies, because you could instead borrow one currency, convert it and deposit the other. With continuous compounding,` },
       { math: R`F = S\,e^{(r_{\text{quote}} - r_{\text{base}})T}.` },
-      { p: R`If EUR/USD spot is 1.0800 with, for example, a 4% dollar rate and a 2% euro rate, the one-year forward is $1.08\,e^{0.02} \approx 1.1018$. The currency with the higher interest rate trades at a discount in the forward market, exactly offsetting its higher interest. This is <strong>covered interest parity</strong>, and you will derive it properly in the Pricing by No-Arbitrage module.` },
+      { p: R`If EUR/USD spot is 1.0800 with, for example, a 4% dollar rate and a 2% euro rate, the one-year forward is $1.08\,e^{0.02} \approx 1.1018$. The currency with the higher interest rate trades at a discount in the forward market, exactly offsetting its higher interest. This is <strong>covered interest parity</strong>, and you will derive it properly in the Arbitrage and Fair Value module.` },
       { check: { q: "EUR/USD moves from 1.0800 to 1.1000. A German exporter with dollar revenue", o: ["benefits", "is hurt", "is unaffected", "pays less tax"], a: 1, why: "Each dollar now buys fewer euros." } }
     ] },
     { t: "Crypto perpetual futures", b: [
@@ -317,7 +317,7 @@ lessons: {
     ] },
     { t: "The map, completed", b: [
       { table: { head: ["Instrument", "Payoff shape", "Upfront cost", "Key driver"], rows: [["Share", "linear", "full price", "company cash flows"], ["Bond", "fixed, then default risk", "full price", "rates, credit"], ["ETF", "linear in the basket", "full price", "the index"], ["Future / forward", "linear", "margin only", "underlying price"], ["Option", "kinked", "premium", "price and volatility"], ["Swap", "linear in rates or FX", "nothing (zero value at start)", "rate or FX moves"], ["Perp", "linear plus funding", "margin only", "price and funding"]] } },
-      { p: R`You now know what each instrument pays and who stands on the other side. The next modules show how they actually trade (Market Microstructure) and how their prices are tied together by arbitrage (Pricing by No-Arbitrage).` }
+      { p: R`You now know what each instrument pays and who stands on the other side. The next modules show how they actually trade (How Exchanges Work) and how their prices are tied together by arbitrage (Arbitrage and Fair Value).` }
     ] }
   ],
   take: ["Explain the legs, notional and net payments of a fixed-for-floating swap", "Use a swap to turn a floating-rate loan into a fixed cost", "Read FX quotes and explain spot, forwards and FX swaps", "Compute an FX forward from spot and two interest rates", "Explain how funding keeps a perpetual future near spot, and the main risks of perps"],
