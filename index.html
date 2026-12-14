@@ -92,7 +92,7 @@ main{min-height:70vh;padding-bottom:96px}
 .mk.here{width:22px;height:22px;background:#fff;border:0;box-shadow:0 0 0 4px #000,0 0 0 8px #fff}
 
 /* the map: three tracks run left to right through six stages */
-.map{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));margin-top:22px}
+.map{display:grid;margin-top:22px}
 .map .sh{padding:0 12px 14px 0;border-bottom:1px solid var(--line2)}
 .map .sh b{display:block;font:800 30px/1 var(--disp);color:var(--dim)}
 .map .sh span{font:500 15px/1.2 var(--disp);color:var(--ink2)}
@@ -134,6 +134,19 @@ a.stn:hover b{text-decoration:underline;text-underline-offset:4px;text-decoratio
   .cell:empty{display:none}
   .track .cells{position:relative}
 }
+
+
+/* checkpoint row: every stage ends at a real competition */
+.map .cpl{border-bottom:0;padding-top:22px}
+.map .cpl b{font:800 16px/1.1 var(--disp);color:var(--mute)}
+.map .cp{padding:22px 14px 8px 0;font:500 14.5px/1.4 var(--disp);color:var(--ink2)}
+.map .cp b{display:inline-grid;place-items:center;width:26px;height:26px;background:#fff;color:#000;font:800 14px/1 var(--disp);margin:0 0 10px;padding-top:2px}
+.map .cp b{display:grid}
+.mk.cpm{background:#fff;border:0;width:22px;height:22px;transform:rotate(45deg)}
+.order li.cpr{border-bottom:3px solid #fff}
+.order li.cpr b{font-weight:800}
+.order li.cpr small{color:var(--ink2)}
+@media(max-width:1000px){.map .cpl{display:block;border-top:3px solid #fff;margin-top:26px;padding:16px 0 4px}.map .cp{display:flex;gap:12px;align-items:baseline;padding:8px 0}.map .cp b{margin:0;flex:none}}
 
 /* list view: every stop in the recommended order */
 .order{list-style:none;margin:22px 0 0;padding:0;position:relative}
