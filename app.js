@@ -69,11 +69,11 @@ const legend = `<div class="key"><span><i class="mk ready"></i>Ready to read</sp
 
 /* ---------- views ---------- */
 function viewRoadmap() {
-  const first = M.calculus, l1 = first.lessons[0];
+  const first = M[Q.order[0]], l1 = first.lessons[0];
   // map view: tracks are rows, stages are columns
   const lastStage = p => Math.max(...Q.modules.filter(m => m.program === p.id).map(m => m.stage));
   const firstStage = p => Math.min(...Q.modules.filter(m => m.program === p.id).map(m => m.stage));
-  const map = `<div class="map" role="list">
+  const map = `<div class="map" role="list" style="grid-template-columns:150px repeat(${Q.stages.length},minmax(0,1fr))">
     <div class="sh" aria-hidden="true"></div>${Q.stages.map((st, i) => `<div class="sh" aria-hidden="true"><b>${i + 1}</b><span>${st}</span></div>`).join("")}
     ${Q.programs.map(p => {
       const lo = firstStage(p), hi = lastStage(p);
@@ -81,21 +81,23 @@ function viewRoadmap() {
       ${Q.stages.map((st, i) => {
         const ms = Q.order.map(s => M[s]).filter(m => m.program === p.id && m.stage === i);
         const cls = i < lo ? "pre" : (i === hi ? "end " : "") + (ms.length && ms.every(m => m.soon) ? "plan" : "");
-        const body = ms.length ? `<div class="branch${ms.length === 1 ? " one" : ""}">${ms.map(m => station(m, m.slug === "calculus")).join("")}</div>` : "";
+        const body = ms.length ? `<div class="branch${ms.length === 1 ? " one" : ""}">${ms.map(m => station(m, m.slug === Q.order[0])).join("")}</div>` : "";
         return i > hi ? `<div class="cell none" data-stage="${st}"></div>` : `<div class="cell ${cls}" data-stage="${st}">${body}</div>`;
       }).join("")}</div>`;
     }).join("")}
+    <div class="tl cpl" aria-hidden="true"><b>Checkpoint</b></div>${Q.stages.map((st, i) => `<div class="cp" data-stage="${st}"><b>${i + 1}</b>${Q.checkpoints[i]}</div>`).join("")}
   </div>`;
   const list = `<ol class="order">${Q.order.map((s, k) => { const m = M[s], p = P[m.program]; const t = `<b>${m.title}</b><small>${m.soon ? "Planned" : plural(m.lessons.length, "lesson")}${m.prereq.length ? `, after ${m.prereq.map(x => M[x].title).join(" and ")}` : ""}</small>`;
-    return `<li class="${m.soon ? "planned" : ""}"><span class="${mkClass(m)}" aria-hidden="true"></span><span class="no">${k + 1}</span>${m.soon ? `<div class="t">${t}</div>` : `<a href="#m-${m.slug}">${t}</a>`}<span class="tr">${p.name}, ${Q.stages[m.stage]}</span></li>`; }).join("")}</ol>`;
+    const nx = M[Q.order[k + 1]]; const cp = !nx || nx.stage !== m.stage ? `<li class="cpr"><span class="mk cpm" aria-hidden="true"></span><span class="no"></span><div class="t"><b>Checkpoint ${m.stage + 1}</b><small>${Q.checkpoints[m.stage]}</small></div><span class="tr">${Q.stages[m.stage]}</span></li>` : "";
+    return `<li class="${m.soon ? "planned" : ""}"><span class="${mkClass(m)}" aria-hidden="true"></span><span class="no">${k + 1}</span>${m.soon ? `<div class="t">${t}</div>` : `<a href="#m-${m.slug}">${t}</a>`}<span class="tr">${p.name}, ${Q.stages[m.stage]}</span></li>` + cp; }).join("")}</ol>`;
   return `<div class="wrap">
     <section class="intro">
       <div><h1>The quant curriculum of TU Darmstadt</h1>
-        <p class="lead">Mathematics, programming and markets, laid out like a transit map. Every stop is a module. Ride a track from left to right and you never meet an idea before the ground it stands on.</p></div>
+        <p class="lead">We start where the money is: what gets traded and how. The tools follow as the market asks for them. Markets, programming and mathematics run as three lines across five stages, and every stage ends at a real competition.</p></div>
       <aside class="board" aria-label="First stop">
         <span class="k">First stop</span>
         <div class="stop"><span>${first.title}, lesson 1 of ${first.lessons.length}</span><b>${l1[1]}</b></div>
-        <div class="row"><a class="btn" href="#l-calculus--${l1[0]}">Read lesson 1</a><span class="note-s">${l1[3]} minutes</span></div>
+        <div class="row"><a class="btn" href="#l-${first.slug}--${l1[0]}">Read lesson 1</a><span class="note-s">${l1[3]} minutes</span></div>
         <div class="tally"><b>${writtenLessons} lessons</b> are ready to read in ${writtenMods.map(m => m.title).join(", ")}. ${totalLessons - writtenLessons} more are outlined across ${live.length - writtenMods.length} modules, and ${Q.modules.length - live.length} modules are planned.</div>
       </aside>
     </section>
