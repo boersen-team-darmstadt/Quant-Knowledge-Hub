@@ -343,7 +343,7 @@ print(squared)`, out: R`['+1.50%', '-0.69%', '+1.49%', '+0.68%', '-1.07%']
         ["Small fixed record", "tuple", "(ticker, side, qty, price)"],
         ["Lookup by a key", "dict", "ticker → shares"],
         ["Unique members, fast 'is x in it?'", "set", "the tickers in an index"]] } },
-      { p: R`Containers nest freely: a dictionary of lists (ticker → price history) or a list of dictionaries (one record per trade) are both common. When the nesting gets deep and every row has the same fields, it is time for a pandas DataFrame, which is where the Quant Stack module starts.` }
+      { p: R`Containers nest freely: a dictionary of lists (ticker → price history) or a list of dictionaries (one record per trade) are both common. When the nesting gets deep and every row has the same fields, it is time for a pandas DataFrame, which is where the Arrays and Tables module starts.` }
     ] }
   ],
   take: ["Index, slice and modify lists, and copy them safely", "Use tuples for fixed records and unpack them", "Build and query dictionaries with get, items and in", "Use set operations for membership questions", "Write list, set and dict comprehensions", "Pick the right container for a task"],
@@ -475,7 +475,7 @@ for rec in csv.DictReader(io.StringIO(raw)):     # use open("file.csv") for a re
 
 print(rows)`, out: R`missing close on 2026-11-18
 [('2026-11-16', 212.4), ('2026-11-17', 214.05), ('2026-11-19', 211.8)]` },
-      { p: R`You now have every tool needed to load a file, clean it, compute returns, simulate, and report results. The Quant Stack module replaces these loops with array operations that are both shorter and around a hundred times faster.` }
+      { p: R`You now have every tool needed to load a file, clean it, compute returns, simulate, and report results. The Arrays and Tables module replaces these loops with array operations that are both shorter and around a hundred times faster.` }
     ] }
   ],
   take: ["Build an equity curve and compute maximum drawdown", "Implement a moving-average signal without look-ahead bias", "Run a seeded Monte Carlo simulation and read percentiles", "Price a bond from its cash flows and solve for its yield by bisection", "Read and clean a CSV file with the standard library"],
