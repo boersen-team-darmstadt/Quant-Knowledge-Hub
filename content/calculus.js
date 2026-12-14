@@ -353,7 +353,7 @@ for n in [4, 8, 16, 32]:
     { t: "Growth with a changing rate", b: [
       { p: R`If the rate of growth itself varies over time, $r(t)$, the value obeys $A'(t) = r(t)A(t)$. Divide by $A$ and notice that the left side is the derivative of $\ln A$:` },
       { math: R`\frac{d}{dt}\ln A(t) = r(t) \quad\Longrightarrow\quad A(T)=A_0\exp\!\left(\int_0^T r(t)\,dt\right).` },
-      { p: R`The derivative and integral from this module combine into one formula: total log growth is the integral of the instantaneous rate. In fixed income, $r(t)$ is the instantaneous forward rate and the discount factor for maturity $T$ is $\exp\left(-\int_0^T f(t)\,dt\right)$. You will meet this again in the Rates & Credit module.` },
+      { p: R`The derivative and integral from this module combine into one formula: total log growth is the integral of the instantaneous rate. In fixed income, $r(t)$ is the instantaneous forward rate and the discount factor for maturity $T$ is $\exp\left(-\int_0^T f(t)\,dt\right)$. You will meet this again in the Interest Rates and Credit module.` },
       { p: R`Example: if $r(t) = 0.02 + 0.01t$ for the next three years, then $\int_0^3 r\,dt = 0.06 + 0.045 = 0.105$, and €1 grows to $e^{0.105} \approx €1.111$.` }
     ] },
     { t: "Putting it in code", b: [
