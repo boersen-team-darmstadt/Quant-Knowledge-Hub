@@ -293,11 +293,32 @@ function viewProject(slug, data) {
 const notFound = () => `<div class="wrap"><div class="empty" style="margin-top:40px"><h3>This page does not exist</h3><p>The link may be out of date. <a class="txt" href="#roadmap">Go to the route map</a></p></div></div>`;
 
 /* ---------- router ---------- */
+function viewTeam() {
+  const core = [["Noam", "Computer Science"], ["Nicholas", "Computer Science"], ["Umut", "Computer Science"], ["Dominik", "Mathematics"]];
+  return `<div class="wrap">${crumbs([["Team"]])}
+  <h1 style="margin-top:18px">The people behind the club</h1>
+  <p class="lead">TUD Quantitative Finance is run by students of TU Darmstadt as a division of the Börsen-Team TU Darmstadt e.V. We build trading algorithms together and compete in international quant challenges.</p>
+  <section class="founder">
+    <div class="fl-role">Founder and Lead</div>
+    <h2>Marven Balo</h2>
+    <p>Founded the quantitative finance division in July 2026 and leads it: direction, challenges, partners and the Knowledge Hub.</p>
+    <div class="fl-row"><a class="btn" href="mailto:contact.mbalo@gmail.com">contact.mbalo@gmail.com</a></div>
+  </section>
+  <section class="part"><h2><em>1</em>Core team</h2>
+    <ul class="crew">${core.map(([n, f]) => `<li><b>${n}</b><span>${f}</span></li>`).join("")}</ul>
+  </section>
+  <section class="part"><h2><em>2</em>Join us</h2>
+    <div class="gate"><div><h3>Every second week, open to everyone</h3><p>No prior knowledge needed. Come to the Arbeitskreis, pick a challenge and build with us. Questions about the club go to the team address.</p></div>
+    <a class="btn line" href="mailto:quant@boersen-team.de">quant@boersen-team.de</a></div>
+  </section></div>`;
+}
+
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || "roadmap";
   let html, nav = "roadmap";
   if (h === "roadmap") html = viewRoadmap();
   else if (h === "hub") { html = viewHub(); nav = "hub"; }
+  else if (h === "team") { html = viewTeam(); nav = "team"; }
   else if (h === "programs") { html = viewPrograms(); nav = "programs"; }
   else if (h.startsWith("p-")) { html = viewProgram(h.slice(2)); nav = "programs"; }
   else if (h === "projects") { html = viewProjects(); nav = "projects"; }
