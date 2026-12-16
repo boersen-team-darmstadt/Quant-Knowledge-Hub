@@ -349,6 +349,18 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;background:#000;borde
 .pcard .m{color:var(--mute);font-size:14.5px;margin-top:4px}
 .pcard:hover h3{text-decoration:underline;text-underline-offset:4px}
 
+/* ---------- team ---------- */
+.founder{border:var(--frame) solid #fff;padding:28px 30px 30px;margin-top:40px;max-width:760px}
+.founder .fl-role{font:600 16px/1 var(--disp);color:var(--mute)}
+.founder h2{font-size:clamp(40px,5vw,60px);letter-spacing:-.035em;margin:12px 0 14px}
+.founder p{margin:0;font:400 18px/1.6 var(--read);color:var(--ink2);max-width:58ch}
+.founder .fl-row{margin-top:22px}
+.crew{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid #fff}
+.crew li{padding:18px 16px 18px 0;border-bottom:1px solid var(--line2);display:grid;gap:4px}
+.crew b{font:700 24px/1.1 var(--disp)}
+.crew span{color:var(--mute);font-size:15px}
+@media(max-width:720px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 footer{border-top:var(--frame) solid #fff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-top:30px;padding-bottom:44px;color:var(--mute);font-size:15px}
 footer .fl{display:flex;gap:16px;align-items:center}
@@ -376,6 +388,7 @@ window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$
       <a href="#programs" data-n="programs">Tracks</a>
       <a href="#projects" data-n="projects">Projects</a>
       <a href="#hub" data-n="hub">Library</a>
+      <a href="#team" data-n="team">Team</a>
     </nav>
     <a class="club" href="https://boersen-team.de" target="_blank" rel="noopener">Börsen-Team<br>TU Darmstadt e.V.</a>
   </div>
@@ -383,7 +396,7 @@ window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$
 <main id="app"></main>
 <footer>
   <div class="wrap">
-    <div class="fl"><img src="logo.png" alt="Quantitative Finance Club TU Darmstadt logo"><div><b>Quantitative Finance Club</b><br>A division of the Börsen-Team TU Darmstadt e.V.</div></div>
+    <div class="fl"><img src="logo.png" alt="Quantitative Finance Club TU Darmstadt logo"><div><b>Quantitative Finance Club</b><br>A division of the Börsen-Team TU Darmstadt e.V.<br>Founded and led by <a class="txt" href="#team">Marven Balo</a></div></div>
     <nav class="legal" aria-label="Rechtliches"><a href="https://boersen-team.de/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://boersen-team.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a><a href="https://boersen-team.de" target="_blank" rel="noopener">boersen-team.de</a></nav>
   </div>
 </footer>
